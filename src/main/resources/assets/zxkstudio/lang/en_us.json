@@ -68,5 +68,10 @@
   "message.zxkstudio.sapling.fail.in_water": "The sapling can't be planted inside water",
   "message.zxkstudio.sapling.fail.no_water": "Not enough water near the sapling",
   "item.zxkstudio.escotilla_abisal": "Abyssal Hatch",
-  "block.zxkstudio.escotilla_abisal": "Abyssal Hatch"
+  "block.zxkstudio.escotilla_abisal": "Abyssal Hatch",
+  "item.zxkstudio.ala_izquierda_nave": "Starship Left Wing",
+  "item.zxkstudio.ala_derecha_nave": "Starship Right Wing",
+  "item.zxkstudio.cabina_nave": "Starship Cockpit",
+  "item.zxkstudio.propulsor_nave": "Starship Thruster System",
+  "item.zxkstudio.fuselaje_nave": "Starship Central Fuselage"
 }

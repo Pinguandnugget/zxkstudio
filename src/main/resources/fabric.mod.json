@@ -14,7 +14,8 @@
       "com.zxkstudio.ZxkStudio",
       "com.zxkstudio.rings.Rings",
       "com.zxkstudio.hatch.Hatches",
-      "com.zxkstudio.abyss.AbyssArmor"
+      "com.zxkstudio.abyss.AbyssArmor",
+      "com.zxkstudio.nave.NaveParts"
     ],
     "client": [
       "com.zxkstudio.sirenia.client.SireniaClient",

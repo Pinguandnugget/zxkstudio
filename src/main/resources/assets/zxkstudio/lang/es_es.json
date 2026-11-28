@@ -68,5 +68,10 @@
   "message.zxkstudio.sapling.fail.in_water": "El brote no se puede plantar dentro del agua",
   "message.zxkstudio.sapling.fail.no_water": "Faltan bloques de agua cerca del brote",
   "item.zxkstudio.escotilla_abisal": "Escotilla Abisal",
-  "block.zxkstudio.escotilla_abisal": "Escotilla Abisal"
+  "block.zxkstudio.escotilla_abisal": "Escotilla Abisal",
+  "item.zxkstudio.ala_izquierda_nave": "Ala izquierda de nave",
+  "item.zxkstudio.ala_derecha_nave": "Ala derecha de nave",
+  "item.zxkstudio.cabina_nave": "Cabina de nave",
+  "item.zxkstudio.propulsor_nave": "Sistema de propulsión de nave",
+  "item.zxkstudio.fuselaje_nave": "Fuselaje central de nave"
 }
