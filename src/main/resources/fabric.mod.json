@@ -13,11 +13,13 @@
     "main": [
       "com.zxkstudio.ZxkStudio",
       "com.zxkstudio.rings.Rings",
-      "com.zxkstudio.hatch.Hatches"
+      "com.zxkstudio.hatch.Hatches",
+      "com.zxkstudio.abyss.AbyssArmor"
     ],
     "client": [
       "com.zxkstudio.sirenia.client.SireniaClient",
-      "com.zxkstudio.hatch.HatchClient"
+      "com.zxkstudio.hatch.HatchClient",
+      "com.zxkstudio.abyss.AbyssArmorClient"
     ]
   },
   "mixins": [
