@@ -194,3 +194,7 @@ Se ajusta con las opciones `thalassophobia_*` del archivo de configuración.
 - **Brote de Sirenia**: se planta con la semilla sobre **barro**, sin agua encima y con **agua cerca** (mismas reglas `required_water_blocks` / `water_detection_radius` del cultivo). Crece en 3 fases con ticks aleatorios (o polvo de hueso) y, al final, se convierte en un Árbol de Sirenia si hay sitio libre. Si el sitio deja de cumplir, solo se pausa.
 - Las **hojas de Sirenia brillan** (luz 11) cuando están en el agua (waterlogged).
 - Config (`config/zxkstudio_sirenia.json`): `tree_seed_min`, `tree_seed_max`, `sapling_growth_chance`.
+
+## Carroñero Mutante (Fabric 1.21.1)
+
+Standalone hostile-mob module built with Fabric, Java 21 and GeckoLib 4.7.6. It adds opportunistic burrowing spawns, pack AI, a paralyzing howl, claw attacks, custom loot and seven original generated sound effects. See [carronero-mutante](carronero-mutante/README.md) and the [build workflow](.github/workflows/carronero-build.yml).
