@@ -1,0 +1,77 @@
+name: Build Carroñero Mutante
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'carronero-mutante/.source/**'
+      - 'carronero-mutante/README.md'
+      - '.github/workflows/carronero-build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: carronero-mutante
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Restore source archive
+        run: |
+          cat .source/chunk-*.b64 | base64 --decode > carronero-source.tar.xz
+          echo "f5f58f5c52d575ef325623ee06f2328c4662627afc501d80422b277d58a36ed4  carronero-source.tar.xz" | sha256sum -c
+          tar -xJf carronero-source.tar.xz -C .
+      - name: Install audio encoder
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Validate model and animations
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('src/main/resources')
+          for rel in [
+              'fabric.mod.json',
+              'assets/carronero_mutante/geo/carronero.geo.json',
+              'assets/carronero_mutante/animations/carronero.animation.json',
+              'assets/carronero_mutante/sounds.json',
+              'assets/carronero_mutante/models/item/carapace_shard.json',
+              'data/carronero_mutante/loot_table/entities/carronero.json'
+          ]:
+              path = root / rel
+              assert path.is_file() and path.stat().st_size > 0, f'Missing asset: {rel}'
+              json.loads(path.read_text(encoding='utf-8'))
+          geo = json.loads((root/'assets/carronero_mutante/geo/carronero.geo.json').read_text())
+          anim = json.loads((root/'assets/carronero_mutante/animations/carronero.animation.json').read_text())
+          assert len(geo['minecraft:geometry'][0]['bones']) == 24
+          assert len(anim['animations']) == 8
+          print('JSON, 24 bones and 8 animations: OK')
+          PY
+      - name: Compile mod and generate OGG audio
+        run: gradle build --no-daemon --stacktrace
+      - name: Decode and validate packaged audio
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile, subprocess, tempfile
+          jar = next(pathlib.Path('build/libs').glob('carronero-mutante-*.jar'))
+          expected = {'ambient','howl','attack_swipe','claw_impact','dig','hurt','death'}
+          with zipfile.ZipFile(jar) as z:
+              sounds = {pathlib.PurePosixPath(n).stem for n in z.namelist()
+                        if n.startswith('assets/carronero_mutante/sounds/') and n.endswith('.ogg')}
+              assert sounds == expected, f'Audio files mismatch: {sounds}'
+              with tempfile.TemporaryDirectory() as tmp:
+                  for name in sorted(expected):
+                      path = pathlib.Path(tmp) / f'{name}.ogg'
+                      path.write_bytes(z.read(f'assets/carronero_mutante/sounds/{name}.ogg'))
+                      subprocess.run(['ffmpeg','-v','error','-i',str(path),'-f','null','-'],check=True)
+          print('All 7 OGG files decode successfully and are packaged in the JAR.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carronero-mutante
+          path: carronero-mutante/build/libs/carronero-mutante-1.0.0.jar
