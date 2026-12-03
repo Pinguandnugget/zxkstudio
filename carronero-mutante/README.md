@@ -11,7 +11,7 @@ Requisitos: Java 21, Gradle 8.10.2, Python 3 y FFmpeg.
 Desde esta carpeta:
 
 ```bash
-cat .source/chunk-*.b64 | base64 --decode > carronero-source.tar.xz
+cat .source/chunk-00a.b64 .source/chunk-00b.b64 .source/chunk-00c.b64 .source/chunk-01.b64 .source/chunk-02.b64 .source/chunk-03.b64 .source/chunk-04.b64 | base64 --decode > carronero-source.tar.xz
 echo "f5f58f5c52d575ef325623ee06f2328c4662627afc501d80422b277d58a36ed4  carronero-source.tar.xz" | sha256sum -c
 tar -xJf carronero-source.tar.xz
 gradle build --no-daemon
