@@ -14,7 +14,7 @@ Desde esta carpeta:
 cat .source/chunk-00a.b64 .source/chunk-00b.b64 .source/chunk-00c1.b64 .source/chunk-00c2.b64 .source/chunk-00c3.b64 .source/chunk-01.b64 .source/chunk-02.b64 .source/chunk-03.b64 .source/chunk-04.b64 | base64 --decode > carronero-source.tar.xz
 echo "f5f58f5c52d575ef325623ee06f2328c4662627afc501d80422b277d58a36ed4  carronero-source.tar.xz" | sha256sum -c
 tar -xJf carronero-source.tar.xz --skip-old-files
-sed -i '/import net.minecraft.entity.EntityType;/a import net.minecraft.entity.LivingEntity;' src/main/java/com/zxkstudio/carronero/CarroneroEntity.java
+python3 patches/patch_sources.py
 gradle build --no-daemon
 ```
 
