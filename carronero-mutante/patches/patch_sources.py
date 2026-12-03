@@ -35,6 +35,14 @@ s = s.replace(
 )
 commands.write_text(s, encoding="utf-8")
 
+# Gradle's sourcesJar also sees the generated resource directory.
+build_gradle = ROOT / "build.gradle"
+g = build_gradle.read_text(encoding="utf-8")
+dependency = "\ntasks.named('sourcesJar') {\n    dependsOn tasks.named('generateCarroneroSounds')\n}\n"
+if "tasks.named('sourcesJar')" not in g:
+    g += dependency
+build_gradle.write_text(g, encoding="utf-8")
+
 # Fail fast if a future archive revision changes the expected patch points.
 checks = [
     "import net.minecraft.entity.LivingEntity;" in entity.read_text(encoding="utf-8"),
