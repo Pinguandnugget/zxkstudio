@@ -6,6 +6,7 @@ on:
     paths:
       - 'carronero-mutante/.source/**'
       - 'carronero-mutante/README.md'
+      - 'carronero-mutante/patches/**'
       - '.github/workflows/carronero-build.yml'
 
 jobs:
